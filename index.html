@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Surprise for You</title>
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+</head>
+<body style="background-image: url(https://images.unsplash.com/photo-1609614350505-7bb4dbdd5e62?q=80&w=1167&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+" class="flex justify-center h-screen items-center"
+>
+ 
+<audio id="bg-music" autoplay loop>
+  <source src="happy-birthday.mp3" type="audio/mpeg">
+</audio>
+
+<div 
+  class="bg-gradient-to-br from-black via-slate-900 to-slate-800
+         border border-yellow-500/70 
+         px-10 py-8 
+         shadow-lg shadow-yellow-600/30 
+         rounded-2xl 
+         text-center 
+         animate__animated animate__fadeInDown m-8 w-80"
+  id="kartu">
+
+    <h1 class="text-2xl font-extrabold text-yellow-400 drop-shadow-md">
+         Happy Level Up 🚀 
+    </h1>
+    <h1 class="text-base text-yellow-200 font-medium mt-3 animate__animated animate__pulse animate__infinite">
+        Someone who always makes things brighter!
+    </h1>
+
+    <button 
+      class="p-2 mt-5 w-full 
+             bg-gradient-to-r from-yellow-500 to-orange-500 
+             text-black font-semibold rounded-lg 
+             shadow-md hover:shadow-xl 
+             hover:scale-105 transition ease-in-out duration-300 
+             animate__animated animate__delay-1s animate__tada"
+      onclick="ubahKartu()"
+    >
+      Click Here!
+    </button>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@tsparticles/confetti@3.0.3/tsparticles.confetti.bundle.min.js"></script>
+<script>
+    confetti({
+  particleCount: 100,
+  spread: 70,
+  origin: { y: 0.6 },
+});
+let kartu = document.getElementById("kartu");
+
+function ubahKartu() {
+    kartu.innerHTML = `
+    <h1 class="text-sm md:text-base font-medium leading-relaxed text-yellow-200" drop-shadow-md animate__animated animate__zoomIn">
+        Happy (a bit late) Birthday to my favorite person! 🎉🎂 
+        Better late than never, right? hihi. 
+        Semoga kedepannya hari-harimu penuh hal-hal seru. 
+        Sehat selalu, sukses terus. 
+        Dan mimpi-mimpi kamu jadi nyata satu-satu. 
+        So glad i get to celebrate you and i'll be cheering for you all the way 💌🎈
+    </h1>
+
+    <h2 class="mt-5 text-yellow-400 font-medium drop-shadow-md animate__animated animate__fadeIn">
+        - yours truly, <span class="italic">Komdis -</span> 
+    </h2>
+
+    <button class="p-2 bg-gradient-to-r from-yellow-500 to-orange-500 text-black font-semibold rounded mt-6 hover:scale-105 shadow-md hover:shadow-xl transition ease-in w-full animate__animated animate__delay-1s animate__tada" 
+    onclick="refresh()">
+        Tutup
+    </button>
+    `;
+}
+
+function refresh () {
+        location.reload();
+    }
+</script>
+</body>
+</html>
